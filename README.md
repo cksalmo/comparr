@@ -6,7 +6,7 @@ those comparisons into publication-ready network figures in
 
 > **Status:** comparr is currently set up for comparisons across
 > sexes in insects. It requires one female and one male dataset. Several argument names, labels
-> and categories assume this (eg `female_type_edges`, the `F`/`M` hub
+> and categories assume this (e.g. `female_type_edges`, the `F`/`M` hub
 > suffixes, the dimorphism categories `Homologous` / `Dimorphic` /
 > `Sex Specific`). Settings for more general comparisons between any two
 > connectomes are under development.
