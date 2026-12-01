@@ -47,29 +47,9 @@ The Cytoscape functions also need:
 
 Everything else works without them.
 
-## The mock dataset
-
-comparr ships with two small mock connectomes, one female and one
-male, in the same shape as real input tables. All the examples below use
-them.
-
-| Object | What it is |
-|---|---|
-| `mock_neurons_f`, `mock_neurons_m` | One row per neuron: `root_id`, `cell_type`, `side` |
-| `mock_edges_f`, `mock_edges_m` | Neuron-to-neuron synapse counts: `pre`, `post`, `count` |
-| `mock_type_edges_f`, `mock_type_edges_m` | The same, summed by cell type: `from`, `to`, `synapses` |
-| `mock_dimorphism_LUT` | Dimorphism call per cell type: `cell_type`, `dimorphism` |
-| `mock_nt_LUT` | Neurotransmitter per cell type: `cell_type`, `consensus_neurotransmitter` |
-| `mock_midline` | Unpaired cell types that sit on the midline: `cell_type` |
-
-The 18 cell types are named by super_class and a letter (`DN_b`, `IN_a`,
-`MN_n`, …), plus `_F` or `_M` for the four that exist in only one sex.
-`IN_l` and `IN_m` are Dimorphic; the rest are Homologous. `IN_a` is the
-hub used for the spoke graphs.
-
 ## Preparing your own data
 
-You need, for each dataset:
+For each dataset being compared, you need:
 
 1. **A neuron table**: one row per neuron, with its ID, cell type and side
    (`"left"` / `"right"`; side is only needed for lateralised graphs).
@@ -108,6 +88,27 @@ super_class** (e.g. a motor neuron called `iii1`), pass a
 `classification_table` to `add_attributes()` (e.g.
 `list(MN = c("iii1", "tpn"))`) or add a `super_class` column; otherwise
 those types are classed `"Other"`.
+
+
+## The mock dataset
+
+comparr ships with two small mock connectomes, one female and one
+male, in the same shape as real input tables. All the examples below use
+them.
+
+| Object | What it is |
+|---|---|
+| `mock_neurons_f`, `mock_neurons_m` | One row per neuron: `root_id`, `cell_type`, `side` |
+| `mock_edges_f`, `mock_edges_m` | Neuron-to-neuron synapse counts: `pre`, `post`, `count` |
+| `mock_type_edges_f`, `mock_type_edges_m` | The same, summed by cell type: `from`, `to`, `synapses` |
+| `mock_dimorphism_LUT` | Dimorphism call per cell type: `cell_type`, `dimorphism` |
+| `mock_nt_LUT` | Neurotransmitter per cell type: `cell_type`, `consensus_neurotransmitter` |
+| `mock_midline` | Unpaired cell types that sit on the midline: `cell_type` |
+
+The 18 cell types are named by super_class and a letter (`DN_b`, `IN_a`,
+`MN_n`, …), plus `_F` or `_M` for the four that exist in only one sex.
+`IN_l` and `IN_m` are Dimorphic; the rest are Homologous. `IN_a` is the
+hub used for the spoke graphs.
 
 ## Spoke graphs: one cell type, female vs male
 
