@@ -10,9 +10,9 @@ Tools for comparing cell-type connectivity between two connectomes, and
 for turning those comparisons into network figures in Cytoscape.
 }
 \details{
-comparr is currently set up for comparisons between the sexes: one female
-and one male dataset. Settings for more general comparisons between any
-two connectomes are under development.
+comparr is currently set up for comparisons across sexes in insects. It
+requires one female and one male dataset. Settings for more general
+comparisons between any two connectomes are under development.
 }
 \section{Main functions}{
 
