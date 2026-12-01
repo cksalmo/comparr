@@ -4,8 +4,8 @@ Tools for comparing connectivity between two connectomes, and for turning
 those comparisons into publication-ready network figures in
 [Cytoscape](https://cytoscape.org).
 
-> **Status:** comparr is currently set up for comparisons between the
-> sexes: one female and one male dataset. Several argument names, labels
+> **Status:** comparr is currently set up for comparisons across
+> sexes in insects. It requires one female and one male dataset. Several argument names, labels
 > and categories assume this (`female_type_edges`, the `F`/`M` hub
 > suffixes, the dimorphism categories `Homologous` / `Dimorphic` /
 > `Sex Specific`). Settings for more general comparisons between any two
