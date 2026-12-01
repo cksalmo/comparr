@@ -1,0 +1,105 @@
+---
+title: "Finding Strong Threshold-Group Connections"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Finding Strong Threshold-Group Connections}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(comparr)
+```
+
+## Background
+
+`all_inputs_above_threshold_group()` and `all_outputs_above_threshold_group()`
+started life as two nearly-identical exploratory scripts: given a group of
+neurons you care about, which other neurons contribute a meaningful share of
+their input (or receive a meaningful share of their output)? "Meaningful" is
+defined as a percentage threshold of the connection's own total - e.g. "at
+least 1% of this target's total input" rather than a raw synapse count, so
+the comparison is fair across neurons with very different overall
+connectivity.
+
+This vignette walks through the same workflow the original scripts used,
+now as two package functions instead of copy-pasted analysis code.
+
+## Preparing your edge table
+
+Both functions expect a data frame with columns `From`, `To`, and `synapses`
+- a type-to-type (or cell-to-cell) connectivity edge list. If your source
+data uses different column names (e.g. `from.type`/`to.type`), rename
+them first:
+
+```{r}
+edges <- data.frame(
+  From = c("DNa01", "DNa01", "INx01", "INx02", "AN05", "MNb01",
+           "group_a", "group_a", "group_b", "group_b"),
+  To   = c("group_a", "group_b", "group_a", "group_a", "group_b", "group_b",
+           "DNc02", "INy01", "MNz03", "ANq04"),
+  synapses = c(90, 40, 10, 3, 45, 55, 80, 20, 60, 15)
+)
+
+# If you were starting from a raw export, this is the renaming step:
+# edges <- raw_export %>% dplyr::rename(From = from.type, To = to.type)
+
+edges
+```
+
+## Finding strong inputs into a group
+
+`nodes` is the set of neurons you want to know the strong inputs *into*.
+`threshold` is the minimum percent of a target's total input that a single
+source must account for to be kept:
+
+```{r}
+result_in <- all_inputs_above_threshold_group(
+  edges, nodes = c("group_a", "group_b"), threshold = 20
+)
+
+# All qualifying edges into your node group, with percent-of-target-input attached
+result_in$edges_with_pct
+
+# Split by class prefix (default: DN/AN/IN/MN)
+result_in$by_class$DN
+
+# Per-source summary: which targets does each strong DN contributor reach?
+result_in$summaries$DN
+```
+
+## Finding strong outputs from a group
+
+Same shape, opposite direction: `nodes` is the set of neurons you want to
+know the strong outputs *from*, and the threshold is percent of each
+source's total output:
+
+```{r}
+result_out <- all_outputs_above_threshold_group(
+  edges, nodes = c("group_a", "group_b"), threshold = 20
+)
+
+result_out$edges_with_pct
+result_out$by_class$MN
+result_out$summaries$MN
+```
+
+## Adjusting the class groups
+
+`class_prefixes` controls which name-prefix groups get split out and
+summarized - pass your own if the default (`DN`/`AN`/`IN`/`MN`) doesn't match
+your naming convention:
+
+```{r}
+all_inputs_above_threshold_group(
+  edges, nodes = "group_a", threshold = 5,
+  class_prefixes = c("DN", "IN")
+)$by_class
+```
