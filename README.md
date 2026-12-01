@@ -21,14 +21,11 @@ With two connectomes reduced to cell-type graphs, comparr can:
 - **split cell types into left and right** (lateralised graphs), with
   symmetric layouts;
 - **send everything to Cytoscape** with ready-made styles, and **tune the
-  layout by hand** there: mirror it across the midline and copy it between
-  the female, male and difference graphs, so they all match.
+  layout by hand** there.
 
 ![Comparative connectivity of DNp13 in the female and male nerve cord](man/figures/matsliah_salmon_2026_fig8.png)
 
-*Figure 8 from [Matsliah, Salmon et al. (2026)](https://www.biorxiv.org/content/10.64898/2026.06.14.732053v2),
-showing the female and male partners of the descending neuron DNp13. Panels
-D and E are spoke and circuit graphs made with comparr.*
+*Adapted from Figure 8 from [Matsliah, Salmon et al. (2026)](https://www.biorxiv.org/content/10.64898/2026.06.14.732053v2). Female and male partners of the descending neuron DNp13. Panels D and E are spoke and circuit graphs made with comparr.*
 
 ## Installation
 
@@ -52,7 +49,7 @@ Everything else works without them.
 
 ## The mock dataset
 
-comparr ships with two small made-up connectomes, one female and one
+comparr ships with two small mock connectomes, one female and one
 male, in the same shape as real input tables. All the examples below use
 them.
 
