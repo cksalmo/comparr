@@ -25,7 +25,7 @@ With two connectomes reduced to cell-type graphs, comparr can:
 
 ![Comparative connectivity of DNp13 in the female and male nerve cord](man/figures/matsliah_salmon_2026_fig8.png)
 
-*Adapted from Figure 8 of [Matsliah, Salmon et al. (2026)](https://www.biorxiv.org/content/10.64898/2026.06.14.732053v2). A comparative study of the descending neuron DNp13 in male and female Drosophila melanogaster. Panels D and E are spoke and circuit graphs made with comparr.*
+*An example of the type of analysis enabled by comparr. Adapted from Figure 8 of [Matsliah, Salmon et al. (2026)](https://www.biorxiv.org/content/10.64898/2026.06.14.732053v2). A comparative study of the descending neuron DNp13 in male and female* Drosophila melanogaster. *Panels D and E are spoke and circuit graphs made with comparr.*
 
 ## Installation
 
