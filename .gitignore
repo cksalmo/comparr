@@ -6,3 +6,4 @@
 .quarto
 Rplots.pdf
 inst/doc
+man/figures/*.ai
